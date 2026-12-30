@@ -2,7 +2,7 @@
 
 A self-directed booking and messaging demo for a fictional ceramics studio in Portland. Guests reserve a workshop on their phone and can ask a question before or after booking. The team runs a weekly calendar and can answer personally, review a suggested reply or delegate routine FAQ questions.
 
-[Watch the 42-second walkthrough](portfolio/kiln-club.mp4) · [Read the case study](portfolio/case-study.md) · [See the FAQ results](portfolio/faq-results.md)
+[Watch the 42-second walkthrough](https://lusodex.github.io/kiln-club/portfolio/kiln-club.mp4) · [Read the case study](portfolio/case-study.md) · [See the FAQ results](portfolio/faq-results.md)
 
 > **Demo only.** Use the supplied fictional names and email addresses. Keep real customer information out of the demo.
 
@@ -25,7 +25,7 @@ Git ignores local `.env` files. Set any `HOST`, `PORT`, or `ORIGIN` overrides in
 
 ## Try both sides
 
-1. **Book the last seat.** Choose **Reserve a seat**, confirm and download the calendar event. Refresh the confirmation. The reservation stays the same. A [sample .ics file](portfolio/sample.ics) is included.
+1. **Book the last seat.** Choose **Reserve a seat**, confirm and download the calendar event. Refresh the confirmation. The reservation stays the same. A [Sample calendar file](https://lusodex.github.io/kiln-club/portfolio/sample.ics) is included.
 2. **Meet the team.** Open **Message the studio** and ask “Is clay included?” Open **Staff demo** from the chat or footer in a second tab. Choose **Sign in to inbox**. The default is staff only.
 3. **Check a draft.** Select **Suggest a reply**. The answer and FAQ source are private until a person sends a reply. Edit and send it, or choose **Discard** to continue the automatic example.
 4. **Hand off to staff.** Choose **Assign to AI**. Watch the approved answer appear in guest chat. Ask “Can you move my booking to Saturday?” The same thread returns to the queue with the booking unchanged. Select **Claim**, reply, then resolve or reopen it. Guests can also choose **Talk to staff** directly.
