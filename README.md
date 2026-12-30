@@ -19,6 +19,8 @@ npm run dev
 
 Open the local address printed by Vite. The first visit creates a private demo with a Friday wheel class, nine more sessions, fictional guests and five approved FAQs. Use the filled-in sample name and email. The guest experience takes no online payments and sends no email.
 
+Each SQLite database supports up to 250 active studios. At capacity, requests for a new studio receive HTTP 503 until a studio expires after seven days or an owner resets one. Existing sessions and guest passes still work. To adjust the cap, change `maxStudios` in [studio.ts](src/lib/server/studio.ts).
+
 For the built app, run `npm run build` and then `npm start`. The local server defaults to [127.0.0.1:3000](http://127.0.0.1:3000). Node 24 may print an experimental SQLite warning.
 
 Git ignores local `.env` files. Set any `HOST`, `PORT`, or `ORIGIN` overrides in your shell before `npm start` and match `ORIGIN` to the URL you open in the browser.

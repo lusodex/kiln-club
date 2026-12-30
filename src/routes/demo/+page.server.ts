@@ -7,12 +7,13 @@ export const load: PageServerLoad = ({ locals, url }) => {
   return {
     pass,
     signed: locals.staff,
-    owner: !!locals.visitor.owner,
-    ticket: !pass && locals.visitor.owner && !locals.staff ? staffTicket(locals.visitor) : null
+    owner: !!locals.visitor?.owner,
+    ticket: !pass && locals.visitor?.owner && !locals.staff ? staffTicket(locals.visitor) : null
   };
 };
 export const actions = {
   login: async ({ locals, cookies, url, request }) => {
+    if (!locals.visitor) return fail(403, { error: 'Open the staff demo to sign in.' });
     try {
       const data = await request.formData();
       const token = login(locals.visitor, String(data.get('ticket')));
@@ -52,7 +53,7 @@ export const actions = {
     }
   },
   reset: ({ locals, cookies }) => {
-    if (!locals.visitor.owner) return fail(403, { error: 'Only the demo owner can reset this studio.' });
+    if (!locals.visitor?.owner) return fail(403, { error: 'Only the demo owner can reset this studio.' });
     run('DELETE FROM studios WHERE id=?', locals.visitor.studio);
     cookies.delete('kiln_guest', { path: '/' });
     cookies.delete('kiln_staff', { path: '/' });

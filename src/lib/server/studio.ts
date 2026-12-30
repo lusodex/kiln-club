@@ -53,14 +53,21 @@ export const weekOf = (date: Temporal.PlainDate) => date.subtract({ days: date.d
 export const startTime = (day: string, time: string) =>
   Temporal.ZonedDateTime.from(`${day}T${time}[${zone}]`, { disambiguation: 'reject' }).epochMilliseconds;
 
+const maxStudios = 250;
+export class DemoCapacityError extends Error {}
+
 export function newDemo(): Visitor {
-  const studio = uuid(),
-    id = uuid();
-  const current = today();
-  const friday = current.add({ days: (5 - current.dayOfWeek + 7) % 7 || 7 });
   return atomic(() => {
-    run('DELETE FROM studios WHERE expires<=?', Date.now());
-    run('INSERT INTO studios (id,expires) VALUES(?,?)', studio, Date.now() + 7 * 86400000);
+    const now = Date.now();
+    run('DELETE FROM studios WHERE expires<=?', now);
+    const count = one<{ total: number }>('SELECT COUNT(*) AS total FROM studios')!;
+    if (count.total >= maxStudios) throw new DemoCapacityError();
+
+    const studio = uuid(),
+      id = uuid();
+    const current = today();
+    const friday = current.add({ days: (5 - current.dayOfWeek + 7) % 7 || 7 });
+    run('INSERT INTO studios (id,expires) VALUES(?,?)', studio, now + 7 * 86400000);
     run('INSERT INTO guests (id,studio,owner) VALUES(?,?,1)', id, studio);
     for (const row of seeds)
       run('INSERT INTO faqs(studio,topic,question,answer) VALUES(?,?,?,?)', studio, ...row);
